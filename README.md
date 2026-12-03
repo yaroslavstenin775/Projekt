@@ -4,8 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PulseWatch OS - Smartwatch</title>
-  <!-- Import ikon Google Material Symbols -->
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
   <style>
     /* Podstawowy reset stylów */
     * {
@@ -24,24 +22,24 @@
       align-items: center;
     }
 
-    /* Klasa pomocnicza dla wypełnionych ikon (np. serce, słońce) */
-    .ikona-pelna {
-      font-variation-settings: 'FILL' 1;
-    }
-
-    /* Główny kontener zegarka */
+    /* Główny kontener zegarka - wymusza układ pionowy (pasek góra -> koperta -> pasek dół) */
     .zegarek {
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
     }
 
     /* Paski zegarka (górny i dolny) */
     .pasek-gora, .pasek-dol {
       width: 150px;
-      height: 100px;
+      height: 95px;
       background: linear-gradient(to bottom, #16181d, #22252c);
       border: 1px solid #2e323b;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      align-items: center;
     }
 
     .pasek-gora {
@@ -54,11 +52,21 @@
       border-top: none;
     }
 
+    /* Przetłoczenia na paskach */
+    .rowek-paska {
+      width: 100px;
+      height: 3px;
+      background-color: #111317;
+      border-radius: 3px;
+    }
+
     /* Mocowania pasków (uszy koperty) */
     .mocowanie {
       width: 170px;
       height: 12px;
       background-color: #2c2f36;
+      border-left: 1px solid #3c4049;
+      border-right: 1px solid #3c4049;
     }
 
     /* Środkowa część z kopertą i przyciskami */
@@ -66,6 +74,7 @@
       position: relative;
       display: flex;
       align-items: center;
+      justify-content: center;
     }
 
     /* Obudowa (koperta) zegarka */
@@ -94,7 +103,9 @@
     /* Przyciski z boku obudowy */
     .przyciski-boczne {
       position: absolute;
-      right: -14px;
+      left: 100%;
+      top: 50%;
+      transform: translateY(-50%);
       display: flex;
       flex-direction: column;
       gap: 20px;
@@ -134,7 +145,7 @@
     .bateria {
       display: flex;
       align-items: center;
-      gap: 2px;
+      gap: 3px;
       color: #ffffff;
       font-weight: bold;
     }
@@ -180,7 +191,7 @@
     .ikona-srodek {
       position: absolute;
       color: #00e5ff;
-      font-size: 22px;
+      display: flex;
     }
 
     .skroty-dol {
@@ -248,7 +259,6 @@
 
     .ikona-app:hover .kolko-ikony {
       transform: scale(1.08);
-      background-color: #2b2f36;
     }
 
     /* WIDOK 3: Tętno */
@@ -263,7 +273,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 10px;
       font-size: 40px;
       font-weight: bold;
     }
@@ -394,7 +404,7 @@
       width: 48px;
       height: 48px;
       background-color: #00e5ff;
-      color: #000;
+      color: #000000;
     }
 
     .btn-play:hover {
@@ -416,6 +426,12 @@
       border-radius: 12px;
       text-align: center;
       font-size: 12px;
+    }
+
+    .ikona-prognoza {
+      display: flex;
+      justify-content: center;
+      margin: 4px 0;
     }
 
     /* WIDOK 7: Powiadomienia */
@@ -490,7 +506,11 @@
 
   <div class="zegarek">
     <!-- Górny pasek -->
-    <div class="pasek-gora"></div>
+    <div class="pasek-gora">
+      <div class="rowek-paska"></div>
+      <div class="rowek-paska"></div>
+      <div class="rowek-paska"></div>
+    </div>
     <div class="mocowanie"></div>
 
     <!-- Koperta i przyciski -->
@@ -502,7 +522,9 @@
           <div class="pasek-stanu">
             <span id="status-godzina">10:42</span>
             <span class="bateria">
-              <span class="material-symbols-outlined" style="font-size: 14px; color: #22ef7e;">bolt</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="#22ef7e">
+                <path d="M11 21h-1l1-7H7.5c-.88 0-.33-.75-.31-.78C8.48 10.94 10.42 7.54 13.01 3h1l-1 7h3.51c.4 0 .62.19.4.66C12.97 17.55 11 21 11 21z"/>
+              </svg>
               84%
             </span>
           </div>
@@ -526,17 +548,25 @@
                 <circle cx="50" cy="50" r="24" fill="none" stroke="#282a2e" stroke-width="6" />
                 <circle cx="50" cy="50" r="24" fill="none" stroke="#ff4d6d" stroke-width="6" stroke-dasharray="150" stroke-dashoffset="30" stroke-linecap="round" />
               </svg>
-              <span class="material-symbols-outlined ikona-srodek">directions_run</span>
+              <span class="ikona-srodek">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#00e5ff">
+                  <path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/>
+                </svg>
+              </span>
             </div>
 
             <!-- Skróty na dole tarczy -->
             <div class="skroty-dol">
               <button class="kafelek" onclick="pokazWidok('widok-tetno')">
-                <span class="material-symbols-outlined ikona-pelna" style="color: #ffb3b6; font-size: 16px;">favorite</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#ffb3b6">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
                 72 BPM
               </button>
               <button class="kafelek" onclick="pokazWidok('widok-aktywnosc')">
-                <span class="material-symbols-outlined" style="color: #22ef7e; font-size: 16px;">file_download_done</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#22ef7e">
+                  <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                </svg>
                 7 420
               </button>
             </div>
@@ -547,38 +577,50 @@
             <div class="tytul-sekcji">Aplikacje</div>
             <div class="siatka-aplikacji">
               <button class="ikona-app" onclick="pokazWidok('widok-tetno')">
-                <div class="kolko-ikony" style="background-color: rgba(199, 0, 58, 0.25); color: #ffb3b6;">
-                  <span class="material-symbols-outlined ikona-pelna">favorite</span>
+                <div class="kolko-ikony" style="background-color: rgba(199, 0, 58, 0.25);">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="#ffb3b6">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                  </svg>
                 </div>
                 <span>Tętno</span>
               </button>
               <button class="ikona-app" onclick="pokazWidok('widok-aktywnosc')">
-                <div class="kolko-ikony" style="background-color: rgba(34, 239, 126, 0.2); color: #22ef7e;">
-                  <span class="material-symbols-outlined">directions_run</span>
+                <div class="kolko-ikony" style="background-color: rgba(34, 239, 126, 0.2);">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="#22ef7e">
+                    <path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/>
+                  </svg>
                 </div>
                 <span>Aktywność</span>
               </button>
               <button class="ikona-app" onclick="pokazWidok('widok-muzyka')">
-                <div class="kolko-ikony" style="background-color: rgba(0, 229, 255, 0.2); color: #00e5ff;">
-                  <span class="material-symbols-outlined">music_note</span>
+                <div class="kolko-ikony" style="background-color: rgba(0, 229, 255, 0.2);">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="#00e5ff">
+                    <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+                  </svg>
                 </div>
                 <span>Muzyka</span>
               </button>
               <button class="ikona-app" onclick="pokazWidok('widok-pogoda')">
-                <div class="kolko-ikony" style="background-color: rgba(195, 245, 255, 0.2); color: #c3f5ff;">
-                  <span class="material-symbols-outlined">wb_sunny</span>
+                <div class="kolko-ikony" style="background-color: rgba(195, 245, 255, 0.2);">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="#c3f5ff">
+                    <path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z"/>
+                  </svg>
                 </div>
                 <span>Pogoda</span>
               </button>
               <button class="ikona-app" onclick="pokazWidok('widok-alerty')">
-                <div class="kolko-ikony" style="background-color: rgba(255, 179, 182, 0.2); color: #ffb3b6;">
-                  <span class="material-symbols-outlined">notifications</span>
+                <div class="kolko-ikony" style="background-color: rgba(255, 179, 182, 0.2);">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="#ffb3b6">
+                    <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+                  </svg>
                 </div>
                 <span>Alerty</span>
               </button>
               <button class="ikona-app" onclick="pokazWidok('widok-stoper')">
-                <div class="kolko-ikony" style="background-color: #282a2e; color: #ffffff;">
-                  <span class="material-symbols-outlined">timer</span>
+                <div class="kolko-ikony" style="background-color: #282a2e;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="#ffffff">
+                    <path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42C16.07 4.74 14.12 4 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/>
+                  </svg>
                 </div>
                 <span>Stoper</span>
               </button>
@@ -592,7 +634,9 @@
               <span style="color: #a0aab2;">Spoczynek</span>
             </div>
             <div class="tetno-wynik">
-              <span class="material-symbols-outlined ikona-pelna" style="color: #ffb3b6; font-size: 36px;">favorite</span>
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="#ffb3b6">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
               <div>72 <span class="jednostka">BPM</span></div>
             </div>
             <div class="wykres-slupki">
@@ -637,7 +681,9 @@
           <div class="widok" id="widok-muzyka">
             <div class="odtwarzacz-info">
               <div class="okladka">
-                <span class="material-symbols-outlined">music_note</span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="#001f24">
+                  <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+                </svg>
               </div>
               <div>
                 <div id="tytul-piosenki" style="font-weight: bold; font-size: 14px;">Nocny Puls</div>
@@ -649,13 +695,19 @@
             </div>
             <div class="sterowanie-muzyka">
               <button class="btn-muzyka" onclick="poprzedniUtwor()">
-                <span class="material-symbols-outlined">skip_previous</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+                </svg>
               </button>
-              <button class="btn-muzyka btn-play" onclick="przelaczMuzyke()">
-                <span class="material-symbols-outlined" id="ikona-play">play_arrow</span>
+              <button class="btn-muzyka btn-play" id="ikona-play" onclick="przelaczMuzyke()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
               </button>
               <button class="btn-muzyka" onclick="nastepnyUtwor()">
-                <span class="material-symbols-outlined">skip_next</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+                </svg>
               </button>
             </div>
           </div>
@@ -668,22 +720,36 @@
                 <div style="font-size: 42px; font-weight: bold;">21°C</div>
                 <div style="color: #00e5ff; font-size: 12px;">Słonecznie</div>
               </div>
-              <span class="material-symbols-outlined ikona-pelna" style="color: #c3f5ff; font-size: 44px;">wb_sunny</span>
+              <svg width="44" height="44" viewBox="0 0 24 24" fill="#c3f5ff">
+                <path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z"/>
+              </svg>
             </div>
             <div class="prognoza-godziny">
               <div>
                 <div style="color: #a0aab2;">12:00</div>
-                <span class="material-symbols-outlined" style="color: #c3f5ff; font-size: 18px; margin: 4px 0;">wb_sunny</span>
+                <div class="ikona-prognoza">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="#c3f5ff">
+                    <path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z"/>
+                  </svg>
+                </div>
                 <div>22°</div>
               </div>
               <div>
                 <div style="color: #a0aab2;">15:00</div>
-                <span class="material-symbols-outlined" style="color: #a0aab2; font-size: 18px; margin: 4px 0;">partly_cloudy_day</span>
+                <div class="ikona-prognoza">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="#a0aab2">
+                    <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/>
+                  </svg>
+                </div>
                 <div>23°</div>
               </div>
               <div>
                 <div style="color: #a0aab2;">18:00</div>
-                <span class="material-symbols-outlined" style="color: #00e5ff; font-size: 18px; margin: 4px 0;">nights_stay</span>
+                <div class="ikona-prognoza">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="#00e5ff">
+                    <path d="M12.34 2.02C6.59 1.82 2 6.42 2 12c0 5.52 4.48 10 10 10 3.71 0 6.93-2.02 8.66-5.02-7.51-.25-12.09-8.43-8.32-14.96z"/>
+                  </svg>
+                </div>
                 <div>18°</div>
               </div>
             </div>
@@ -737,7 +803,11 @@
 
     <!-- Dolny pasek -->
     <div class="mocowanie"></div>
-    <div class="pasek-dol"></div>
+    <div class="pasek-dol">
+      <div class="rowek-paska"></div>
+      <div class="rowek-paska"></div>
+      <div class="rowek-paska"></div>
+    </div>
   </div>
 
   <script>
@@ -794,6 +864,9 @@
     let numerPiosenki = 0;
     let czyGra = false;
 
+    const svgPlay = '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+    const svgPause = '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
+
     function zmienDanePiosenki() {
       document.getElementById('tytul-piosenki').textContent = piosenki[numerPiosenki].tytul;
       document.getElementById('autor-piosenki').textContent = piosenki[numerPiosenki].autor;
@@ -801,8 +874,8 @@
 
     function przelaczMuzyke() {
       czyGra = !czyGra;
-      const ikona = document.getElementById('ikona-play');
-      ikona.textContent = czyGra ? 'pause' : 'play_arrow';
+      const przycisk = document.getElementById('ikona-play');
+      przycisk.innerHTML = czyGra ? svgPause : svgPlay;
     }
 
     function nastepnyUtwor() {
